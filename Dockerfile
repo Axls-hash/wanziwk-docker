@@ -21,7 +21,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # 下载实际后端程序（宝塔插件安装时下载的同一个加密 JAR）
-RUN curl -fSL --retry 5 --retry-delay 3 -o /opt/wanziwk/app.jar "$JAR_URL" \
+RUN mkdir -p /opt/wanziwk \
+    && curl -fSL --retry 5 --retry-delay 3 -o /opt/wanziwk/app.jar "$JAR_URL" \
     && test "$(stat -c%s /opt/wanziwk/app.jar)" -gt 1048576
 
 COPY wanzi.sql /opt/wanziwk/wanzi.sql
